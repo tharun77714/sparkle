@@ -1,0 +1,197 @@
+
+/* Import Playfair Display font for royal theme */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Royal theme font class */
+.font-royal {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Base font for body text */
+body {
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  min-height: 100%;
+  /* Remove overflow: hidden to allow vertical scrolling */
+  /* overflow: hidden !important; */
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@layer base {
+  :root {
+    --background: 266 100% 26%; /* #4B0082 */
+    --foreground: 0 0% 100%; /* white */
+    --card: 267 38% 44%; /* #6B3FA0 */
+    --card-foreground: 0 0% 100%; /* white */
+    --popover: 271 76% 71%; /* #8A2BE2 */
+    --popover-foreground: 0 0% 20%; /* dark text on light popover */
+    --primary: 51 100% 50%; /* #FFD700 gold */
+    --primary-foreground: 0 0% 20%; /* dark text on gold */
+    --secondary: 259 56% 65%; /* #9370DB */
+    --secondary-foreground: 0 0% 100%; /* white */
+    --muted: 292 59% 61%; /* #BA55D3 */
+    --muted-foreground: 0 0% 100%; /* white */
+    --accent: 271 76% 71%; /* #8A2BE2 as accent */
+    --accent-foreground: 0 0% 20%; /* dark text on accent */
+    --destructive: 292 59% 61%; /* #BA55D3 as destructive */
+    --destructive-foreground: 0 0% 100%;
+    --border: 266 100% 26%; /* #4B0082 */
+    --input: 266 100% 26%; /* #4B0082 */
+    --ring: 51 100% 50%; /* #FFD700 gold */
+    --chart-1: 267 38% 44%; /* #6B3FA0 */
+    --chart-2: 266 100% 26%; /* #4B0082 */
+    --chart-3: 271 76% 71%; /* #8A2BE2 */
+    --chart-4: 259 56% 65%; /* #9370DB */
+    --chart-5: 292 59% 61%; /* #BA55D3 */
+    --radius: 0.5rem;
+    --sidebar-background: 266 100% 26%; /* #4B0082 */
+    --sidebar-foreground: 51 100% 50%; /* #FFD700 */
+    --sidebar-primary: 51 100% 50%; /* gold */
+    --sidebar-primary-foreground: 0 0% 20%;
+    --sidebar-accent: 267 38% 44%; /* #6B3FA0 */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 266 100% 26%; /* #4B0082 */
+    --sidebar-ring: 51 100% 50%; /* gold */
+  }
+  .dark {
+    --background: 266 100% 18%; /* #2a004d, a deeper royal for dark mode */
+    --foreground: 51 100% 50%; /* #FFD700 gold text on dark */
+    --card: 266 100% 26%; /* #4B0082 */
+    --card-foreground: 51 100% 50%; /* gold */
+    --popover: 267 38% 44%; /* #6B3FA0 */
+    --popover-foreground: 51 100% 50%; /* gold */
+    --primary: 51 100% 50%; /* gold */
+    --primary-foreground: 0 0% 20%;
+    --secondary: 271 76% 71%; /* #8A2BE2 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 259 56% 65%; /* #9370DB */
+    --muted-foreground: 51 100% 50%; /* gold */
+    --accent: 292 59% 61%; /* #BA55D3 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 292 59% 61%; /* #BA55D3 */
+    --destructive-foreground: 0 0% 100%;
+    --border: 266 100% 26%; /* #4B0082 */
+    --input: 266 100% 26%; /* #4B0082 */
+    --ring: 51 100% 50%; /* gold */
+    --chart-1: 267 38% 44%; /* #6B3FA0 */
+    --chart-2: 266 100% 26%; /* #4B0082 */
+    --chart-3: 271 76% 71%; /* #8A2BE2 */
+    --chart-4: 259 56% 65%; /* #9370DB */
+    --chart-5: 292 59% 61%; /* #BA55D3 */
+    --sidebar-background: 266 100% 18%; /* #2a004d */
+    --sidebar-foreground: 51 100% 50%; /* gold */
+    --sidebar-primary: 51 100% 50%;
+    --sidebar-primary-foreground: 0 0% 20%;
+    --sidebar-accent: 267 38% 44%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 266 100% 26%;
+    --sidebar-ring: 51 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s infinite ease-in-out;
+}
+
+.btn-primary-sparkle:hover {
+  box-shadow: 0 0 12px 2px hsl(var(--primary) / 0.5);
+}
+
+.btn-accent-sparkle:hover {
+   box-shadow: 0 0 12px 2px hsl(var(--accent) / 0.5);
+}
+
+/* Fix for Google Places Autocomplete inside ShadCN/Radix Dialogs */
+.pac-container {
+  z-index: 9999 !important; /* Ensure it's above the dialog (typically z-50) */
+  pointer-events: auto !important; /* Ensure clicks are registered */
+}
+
+.pac-item, .pac-item-query {
+  pointer-events: auto !important; /* Ensure individual items are clickable */
+}
+
+/* Futuristic Interface Styles */
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glassmorphism-card {
+    @apply bg-white/20 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #06b6d4, #8b5cf6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0891b2, #7c3aed);
+}
